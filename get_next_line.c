@@ -6,7 +6,7 @@
 /*   By: mabar <mabar@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 17:34:09 by mabar             #+#    #+#             */
-/*   Updated: 2025/11/23 11:41:30 by mabar            ###   ########.fr       */
+/*   Updated: 2025/11/23 11:46:38 by mabar            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static char	*read_to_stash(int fd, char *stash)
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
-		return (free(stash),NULL);
+		return (free(stash), NULL);
 	while (!has_newline(stash))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
