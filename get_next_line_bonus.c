@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mabar <mabar@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 17:34:09 by mabar             #+#    #+#             */
-/*   Updated: 2025/11/23 11:46:34 by mabar            ###   ########.fr       */
+/*   Updated: 2025/11/23 11:46:38 by mabar            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,8 @@ char	*get_next_line(int fd)
 	if (!stash[fd])
 		return (NULL);
 	line = extract_line(stash[fd]);
-	stash[fd] = clean_stash(stash[fd]);
+	if (!line)
+		return (free(stash[fd]), NULL);
+	stash = clean_stash(stash);
 	return (line);
 }
